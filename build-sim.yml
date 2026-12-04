@@ -1,0 +1,24 @@
+name: Build simulator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Rust version the project asks for
+        run: rustup show
+
+      - name: Build ai-commander (optimised)
+        run: cargo build --profile server-release -p phase-ai --bin ai-commander
+
+      - name: Upload the simulator
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-commander-linux
+          path: target/server-release/ai-commander
+          retention-days: 7
