@@ -16,9 +16,18 @@ jobs:
       - name: Build ai-commander (optimised)
         run: cargo build --profile server-release -p phase-ai --bin ai-commander
 
-      - name: Upload the simulator
+      - name: Make matching card data
+        run: ./scripts/gen-card-data.sh
+
+      - name: Collect files
+        run: |
+          mkdir out
+          cp target/server-release/ai-commander out/
+          cp client/public/card-data.json out/
+
+      - name: Upload the simulator and card data
         uses: actions/upload-artifact@v4
         with:
           name: ai-commander-linux
-          path: target/server-release/ai-commander
+          path: out/
           retention-days: 7
